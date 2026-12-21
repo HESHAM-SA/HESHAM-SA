@@ -1,0 +1,50 @@
+# Refreshes the work log: data/activity.json, assets/*.svg and the activity block of both READMEs.
+# Private repositories are read by numeric id with ACTIVITY_TOKEN; only counts and public names
+# from config/projects.json are written. The script never prints repository names or tokens.
+name: Work log
+
+on:
+  schedule:
+    - cron: "23 2 * * *" # daily, 02:23 UTC (05:23 in Riyadh)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: work-log
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Self-test
+        run: node --test test/
+
+      - name: Refresh activity
+        env:
+          ACTIVITY_TOKEN: ${{ secrets.ACTIVITY_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/activity.mjs
+
+      - name: Commit and push if anything changed
+        run: |
+          git add data assets README.md README.ar.md
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update work log"
+          git push

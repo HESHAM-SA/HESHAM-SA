@@ -1,0 +1,12 @@
+{
+  "login": "HESHAM-SA",
+  "projects": [
+    { "id": 1445981845, "name_ar": "منصة الفصل", "name_en": "Classroom platform", "level": "pulse" },
+    { "id": 1280530359, "name_ar": "ضياء", "name_en": "Diya", "level": "pulse" },
+    { "id": 1481375392, "name_ar": "تماريني", "name_en": "Tamareeni", "level": "case",
+      "desc_ar": "تطبيق عربي لتتبّع تمارين وزن الجسم، يعمل بلا إنترنت.", "desc_en": "An Arabic bodyweight-training tracker that works offline (PWA).", "stack": ["TypeScript", "PWA"] },
+    { "id": 1348894425, "name_ar": "حجز تذاكر مع دفع إلكتروني", "name_en": "Ticket booking with online payment", "level": "pulse+desc",
+      "desc_ar": "تطبيق ويب لحجز التذاكر مع بوابة دفع إلكتروني.", "desc_en": "A ticket-booking web app with an online payment gateway (PWA).", "stack": ["JavaScript", "PWA"] },
+    { "id": 1262498113, "name_ar": "قدرة", "name_en": "Qudra", "level": "case", "stack": ["JavaScript"] }
+  ]
+}
