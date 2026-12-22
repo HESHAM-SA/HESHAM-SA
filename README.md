@@ -12,14 +12,6 @@ CS teacher and AI engineer in Riyadh. I build the learning tools my 170+ student
 
 In the skyline above, each window is one day of the last 12 months, lit when I worked that day, private work included as counts only.
 
-## Building now
-
-<!-- activity:start -->
-- **Classroom platform**: 94 commits in the last 12 weeks, last active this week.
-- **Tamareeni**: An Arabic bodyweight-training tracker that works offline (PWA). Stack: TypeScript, PWA. 4 commits in the last 12 weeks, last active 7 Dec 2026.
-- **Diya**: 264 commits in the last 12 weeks, last active 2 Dec 2026.
-<!-- activity:end -->
-
 ## Selected work
 
 - **Hadir**: classroom attendance by face recognition. [Repository](https://github.com/HESHAM-SA/hadir-face-attendance)

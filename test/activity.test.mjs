@@ -9,10 +9,19 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   mergeDays, bucketWeeks, weekStarts, computeRange, yearChunks, buildActivity, renderBlock,
-  settleActivity, fetchCalendar, fetchProjectCommitDays, run,
+  settleActivity, fetchCalendar, fetchProjectCommitDays, run, spliceReadme,
 } from '../scripts/activity.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+/* ---------- README markers ---------- */
+
+test('a README without the activity markers is left alone; a half pair is an error', () => {
+  const lines = ['- new'];
+  assert.equal(spliceReadme('# Hi\n', lines), '# Hi\n');
+  assert.equal(spliceReadme('<!-- activity:start -->\n- old\n<!-- activity:end -->', lines), '<!-- activity:start -->\n- new\n<!-- activity:end -->');
+  assert.throws(() => spliceReadme('<!-- activity:start -->\n', lines), /incomplete/);
+});
 
 /* ---------- merge rule ---------- */
 

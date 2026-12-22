@@ -1,4 +1,4 @@
-# Refreshes the work log: data/activity.json, assets/*.svg and the activity block of both READMEs.
+# Refreshes the work log: data/activity.json and assets/*.svg (the lit windows).
 # Private repositories are read by numeric id with ACTIVITY_TOKEN; only counts and public names
 # from config/projects.json are written. The script never prints repository names or tokens.
 name: Work log

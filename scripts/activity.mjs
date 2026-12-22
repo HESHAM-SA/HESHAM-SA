@@ -2,7 +2,8 @@
 /*
   Work log: real activity for the profile README, private work as counts only.
 
-    node scripts/activity.mjs                 fetch, then write data/, assets/ and both READMEs
+    node scripts/activity.mjs                 fetch, then write data/ and assets/, and the project list
+                                              of any README that has the activity markers
     node scripts/activity.mjs --dry-run       fetch and print a summary; write nothing
     node scripts/activity.mjs --offline FILE  rebuild assets/ and the README blocks from an
                                               existing activity.json, no network
@@ -381,7 +382,7 @@ function when(last, today, lang) {
   return lang === 'ar' ? `في ${d} ${MONTHS_AR[m - 1]} ${y}` : `${d} ${MONTHS_EN[m - 1]} ${y}`;
 }
 
-/** The lines between the activity markers. Projects with no commits in 12 weeks are left out. */
+/** The lines between the activity markers, when a README has them. Projects with no commits in 12 weeks are left out. */
 export function renderBlock(activity, lang, today) {
   const list = (activity.projects || [])
     .filter((p) => LEVELS[p.level] && p.commits_12w > 0 && isIsoDay(p.last_active))
@@ -407,7 +408,8 @@ const END = '<!-- activity:end -->';
 export function spliceReadme(text, lines) {
   const a = text.indexOf(START);
   const b = text.indexOf(END);
-  if (a < 0 || b < a) throw new SafeError('README: activity markers not found');
+  if (a < 0 && b < 0) return text; // the project list is not shown: leave the README alone
+  if (a < 0 || b < a) throw new SafeError('README: activity markers are incomplete');
   return `${text.slice(0, a + START.length)}\n${lines.join('\n')}\n${text.slice(b)}`;
 }
 
