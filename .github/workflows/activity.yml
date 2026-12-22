@@ -29,7 +29,7 @@ jobs:
           node-version: 24
 
       - name: Self-test
-        run: node --test test/
+        run: node --test
 
       - name: Refresh activity
         env:
