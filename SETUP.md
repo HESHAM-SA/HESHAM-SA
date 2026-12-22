@@ -104,5 +104,5 @@ export GITHUB_TOKEN=...     # any token that can read the public calendar
 node scripts/activity.mjs --dry-run                       # summary only, writes nothing
 node scripts/activity.mjs                                 # fetch and write
 node scripts/activity.mjs --offline data/activity.json    # rebuild SVGs and READMEs, no network
-node --test test/                                         # self-test
+node --test                                               # self-test
 ```
